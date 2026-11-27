@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memória dos Bichinhos | PlayZulo</title>
+  <meta name="description" content="Vire as cartas e encontre os pares de animais em um jogo de memória com 10 níveis.">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="assets/runtime.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="player">
+    <header class="player-heading">
+      <h1>Memória dos Bichinhos</h1>
+      <p>Vire as cartas e encontre os pares de bichinhos.</p>
+    </header>
+    <section class="stage memory" aria-label="Tabuleiro da memória">
+      <div class="cards" aria-label="Cartas"></div>
+      <div class="memory-footer">
+        <p class="memory-status" role="status"></p>
+        <button type="button" class="restart" hidden>Jogar de novo</button>
+      </div>
+    </section>
+  </main>
+  <audio data-sound="pop" data-volume="0.7" src="assets/pop.mp3" preload="auto"></audio>
+  <audio data-sound="success" data-volume="0.5" src="assets/success.mp3" preload="auto"></audio>
+</body>
+</html>

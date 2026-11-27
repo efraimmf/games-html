@@ -1,0 +1,33 @@
+.bubbles { background: var(--zen-bg); }
+
+.bubble, .particle { position: absolute; border-radius: 50%; }
+
+.bubble {
+  left: clamp(0px, var(--x), 100cqw - var(--size));
+  top: clamp(0px, var(--y), 100cqh - var(--size));
+  width: var(--size);
+  height: var(--size);
+  border: 2px solid #ffffff66;
+  background: radial-gradient(circle at 30% 30%, white, transparent 17%), var(--color);
+  box-shadow: inset -10px -10px 20px #0000000d, inset 10px 10px 20px #ffffff66;
+  animation: appear .6s ease-out, float 4s ease-in-out infinite;
+}
+
+.bubble[data-leaving] {
+  pointer-events: none;
+  animation: dissolve .6s ease-out forwards, float 4s ease-in-out infinite;
+}
+
+.particle {
+  width: .75rem;
+  height: .75rem;
+  background: var(--color);
+  margin: -.375rem 0 0 -.375rem;
+  pointer-events: none;
+  animation: scatter .6s ease-out forwards;
+}
+
+@keyframes appear { from { opacity: 0; scale: .8; } }
+@keyframes float { 50% { translate: 5px -15px; } }
+@keyframes dissolve { to { opacity: 0; scale: 1.02; filter: blur(8px); } }
+@keyframes scatter { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); } }

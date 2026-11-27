@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>O Jardim que Acorda | PlayZulo</title>
+  <meta name="description" content="Toque no cenário e faça flores nascerem em um jardim de cores suaves.">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="assets/runtime.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="player">
+    <header class="player-heading">
+      <h1>O Jardim que Acorda</h1>
+      <p>Toque no jardim para fazer flores nascerem.</p>
+    </header>
+    <section class="stage garden" aria-label="Jardim interativo">
+      <span class="cloud cloud-first" aria-hidden="true"></span>
+      <span class="cloud cloud-second" aria-hidden="true"></span>
+      <button type="button" class="plant-area" aria-label="Plantar uma flor"></button>
+    </section>
+  </main>
+  <audio data-sound="pop" data-volume="0.7" src="assets/pop.mp3" preload="auto"></audio>
+</body>
+</html>

@@ -1,0 +1,45 @@
+.garden { background: #e0f2fe; }
+
+.garden::before, .garden::after {
+  position: absolute;
+  inset: auto 0 0;
+  content: "";
+  pointer-events: none;
+}
+
+.garden::before { height: 24%; background: #abbb6c73; }
+.garden::after { height: 11%; background: #fff9c48c; }
+
+.cloud {
+  position: absolute;
+  border-radius: 100%;
+  background: #ffffff70;
+  filter: blur(4px);
+  pointer-events: none;
+  animation: drift 14s ease-in-out infinite;
+}
+
+.cloud-first { top: 13%; left: 8%; width: 7rem; height: 2rem; }
+.cloud-second { top: 26%; right: 8%; width: 5rem; height: 1.5rem; animation-duration: 11s; animation-direction: alternate-reverse; }
+
+.plant-area { position: absolute; inset: 0; z-index: 1; cursor: crosshair; }
+.plant-area:focus-visible { outline-offset: -6px; }
+
+.flower { position: absolute; translate: -50% -50%; border-radius: 50%; z-index: 2; }
+.blossom { position: absolute; inset: 0; animation: bloom .75s ease-in-out; }
+.petal, .flower-center { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
+
+.petal {
+  width: 38%;
+  height: 48%;
+  background: var(--petal);
+  box-shadow: inset 3px 3px 8px #ffffff59;
+  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-42%);
+}
+
+.flower-center { width: 30%; height: 30%; translate: -50% -50%; background: var(--center); border: 2px solid #ffffff4d; }
+.flower[data-leaving] { pointer-events: none; animation: fade .7s ease-in-out forwards; }
+
+@keyframes drift { 50% { translate: 18px; opacity: .65; } }
+@keyframes bloom { from { opacity: 0; scale: .2; } }
+@keyframes fade { to { opacity: 0; scale: .7; filter: blur(5px); } }

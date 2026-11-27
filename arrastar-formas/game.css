@@ -1,0 +1,67 @@
+.shapes {
+  --shape-size: clamp(2.25rem, min(22cqw, 19cqh), 6rem);
+  background: linear-gradient(var(--zen-blue), var(--zen-bg));
+}
+
+.shapes::before, .shapes::after {
+  position: absolute;
+  left: -8%;
+  width: 116%;
+  border-radius: 50% 50% 0 0;
+  content: "";
+  pointer-events: none;
+}
+
+.shapes::before { bottom: -8%; height: 58%; background: #abbb6c33; }
+.shapes::after { bottom: -10%; height: 54%; background: #fff9c4eb; }
+
+.sun, .cloud { position: absolute; pointer-events: none; }
+.sun { top: 7%; right: 7%; width: 3.5rem; aspect-ratio: 1; border-radius: 50%; background: #ffe0b2ba; box-shadow: 0 0 .5rem #ffe0b2; }
+.cloud { top: 12%; left: 6%; width: 5.5rem; height: 1.4rem; border-radius: 50%; filter: blur(2px); background: #ffffffc9; }
+.cloud::after { position: absolute; top: -.7rem; left: .9rem; width: 2.6rem; height: 2rem; border-radius: 50%; background: inherit; content: ""; }
+
+.round, .celebration {
+  position: absolute;
+  z-index: 5;
+  border-radius: 2rem;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.round { top: .5rem; right: .5rem; padding: .25rem .6rem; background: #ffffffb8; font-size: .8rem; }
+.celebration {
+  bottom: 4%;
+  left: 50%;
+  translate: -50%;
+  padding: .45rem 1rem;
+  background: var(--zen-green);
+  opacity: 0;
+  transition: opacity .6s ease-out;
+}
+
+.celebration[data-visible] { opacity: 1; }
+
+.piece, .target {
+  position: absolute;
+  width: var(--shape-size);
+  height: var(--shape-size);
+  border-radius: .8rem;
+  transform: translate(-50%, -50%);
+}
+
+.piece {
+  z-index: 2;
+  cursor: grab;
+  touch-action: none;
+  transform: translate(-50%, -50%) translate(var(--dx, 0px), var(--dy, 0px));
+  transition: transform .45s ease-out;
+}
+
+.piece[data-dragging] { z-index: 4; cursor: grabbing; transition: none; }
+.piece[aria-pressed="true"] { outline: 3px solid var(--zen-gray); outline-offset: 2px; }
+.target { z-index: 1; }
+.target:disabled { cursor: default; }
+.target[data-matched] { animation: fit .8s ease-out; }
+.piece svg, .target svg { display: block; width: 100%; height: 100%; pointer-events: none; }
+
+@keyframes fit { 50% { filter: drop-shadow(0 0 12px var(--zen-green)); } }

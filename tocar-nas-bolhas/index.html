@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tocar nas Bolhas | PlayZulo</title>
+  <meta name="description" content="Jogo educativo de estourar bolhas coloridas com sons suaves.">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="assets/runtime.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="player">
+    <header class="player-heading">
+      <h1>Tocar nas Bolhas</h1>
+      <p>Toque nas bolhas para estourá-las.</p>
+    </header>
+    <section class="stage bubbles" aria-label="Área das bolhas">
+      <p class="sr-only" role="status">Bolhas estouradas: 0</p>
+    </section>
+  </main>
+  <audio data-sound="pop" data-volume="0.7" src="assets/pop.mp3" preload="auto"></audio>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cores dos Bichinhos | PlayZulo</title>
+  <meta name="description" content="Descubra as cores tocando nos 12 bichinhos deste jogo educativo.">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="assets/runtime.js"></script>
+  <script defer src="assets/animais.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="player">
+    <header class="player-heading">
+      <h1>Cores dos Bichinhos</h1>
+      <p>Toque nos bichinhos para mudar suas cores.</p>
+    </header>
+    <section class="stage colors" aria-label="Bichinhos para colorir">
+      <div class="animals"></div>
+      <nav class="pages" aria-label="Páginas de bichinhos">
+        <button type="button" class="previous" aria-label="Página anterior">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+        </button>
+        <span class="page-number" aria-live="polite"></span>
+        <button type="button" class="next" aria-label="Próxima página">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </button>
+      </nav>
+      <p class="sr-only color-announcement" role="status"></p>
+    </section>
+  </main>
+  <audio data-sound="pop" data-volume="0.7" src="assets/pop.mp3" preload="auto"></audio>
+</body>
+</html>
