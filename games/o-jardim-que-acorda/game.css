@@ -1,45 +1,81 @@
-.garden { background: #e0f2fe; }
-
-.garden::before, .garden::after {
+.garden { background: linear-gradient(#c6e6fa, #e5f6ff 51%, #edf6d9); }
+.garden-sun {
   position: absolute;
-  inset: auto 0 0;
+  right: 7%;
+  top: 6%;
+  width: clamp(3rem, 17cqw, 6rem);
+  aspect-ratio: 1;
+  border: 3px solid #fff9c4b3;
+  border-radius: 50%;
+  background: radial-gradient(circle at 38% 35%, #fffde8, #ffe6ad);
+  box-shadow: 0 0 2.5rem #ffe0b2;
+  pointer-events: none;
+}
+.garden .scene-cloud { left: 6%; top: 9%; }
+.garden .scene-cloud + .scene-cloud { width: 18%; top: 6%; left: 42%; opacity: .6; --drift: -1rem; }
+.plant-area { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; }
+.plant-area:focus-visible { outline-offset: -4px; }
+.butterfly {
+  position: absolute;
+  width: min(14%, 3.5rem);
+  translate: -50% -50%;
+  pointer-events: none;
+  transition: left 5.5s ease-in-out, top 5.5s ease-in-out;
+}
+.butterfly svg { display: block; width: 100%; overflow: visible; animation: butterfly-sway 5.2s ease-in-out infinite; }
+.butterfly svg > path:nth-child(-n + 2) { transform-origin: 50% 50%; animation: wing-flap 1.15s ease-in-out infinite; }
+.garden[data-excited] .butterfly { transition-duration: 1.25s; }
+.garden[data-excited] .butterfly svg { animation-duration: 1.4s; }
+.garden[data-excited] .butterfly svg > path:nth-child(-n + 2) { animation-duration: .52s; }
+
+.flower {
+  position: absolute;
+  z-index: 2;
+  width: min(var(--size), 19cqw);
+  aspect-ratio: 1;
+  translate: -50% -76%;
+  transform-origin: 50% 78%;
+  animation: flower-sway var(--sway) ease-in-out infinite;
+  border-radius: 50%;
+}
+.flower.bloom { animation: bloom .65s ease-out, flower-sway var(--sway) ease-in-out infinite; }
+.flower-head, .flower-head svg { position: relative; display: block; width: 100%; height: 100%; overflow: visible; }
+.flower-stem {
+  position: absolute;
+  top: 49%;
+  left: 48%;
+  width: 5%;
+  height: min(var(--stem), 9cqh);
+  border-radius: 1rem;
+  background: #728b4c;
+}
+.flower-stem::after {
+  position: absolute;
+  top: 43%;
+  left: 80%;
+  width: .95rem;
+  height: .5rem;
+  border-radius: 80% 20%;
+  rotate: -25deg;
+  background: #8ba657;
   content: "";
-  pointer-events: none;
 }
-
-.garden::before { height: 24%; background: #abbb6c73; }
-.garden::after { height: 11%; background: #fff9c48c; }
-
-.cloud {
+.flower-head.wake { animation: flower-wake .7s ease-in-out; }
+.pollen {
   position: absolute;
-  border-radius: 100%;
-  background: #ffffff70;
-  filter: blur(4px);
+  z-index: 3;
+  width: .45rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--pollen);
+  border: 1px solid #fff9c4;
   pointer-events: none;
-  animation: drift 14s ease-in-out infinite;
+  animation: pollen .8s var(--delay) ease-out both;
 }
 
-.cloud-first { top: 13%; left: 8%; width: 7rem; height: 2rem; }
-.cloud-second { top: 26%; right: 8%; width: 5rem; height: 1.5rem; animation-duration: 11s; animation-direction: alternate-reverse; }
-
-.plant-area { position: absolute; inset: 0; z-index: 1; cursor: crosshair; }
-.plant-area:focus-visible { outline-offset: -6px; }
-
-.flower { position: absolute; translate: -50% -50%; border-radius: 50%; z-index: 2; }
-.blossom { position: absolute; inset: 0; animation: bloom .75s ease-in-out; }
-.petal, .flower-center { position: absolute; left: 50%; top: 50%; border-radius: 50%; }
-
-.petal {
-  width: 38%;
-  height: 48%;
-  background: var(--petal);
-  box-shadow: inset 3px 3px 8px #ffffff59;
-  transform: translate(-50%, -50%) rotate(var(--angle)) translateY(-42%);
-}
-
-.flower-center { width: 30%; height: 30%; translate: -50% -50%; background: var(--center); border: 2px solid #ffffff4d; }
-.flower[data-leaving] { pointer-events: none; animation: fade .7s ease-in-out forwards; }
-
-@keyframes drift { 50% { translate: 18px; opacity: .65; } }
-@keyframes bloom { from { opacity: 0; scale: .2; } }
-@keyframes fade { to { opacity: 0; scale: .7; filter: blur(5px); } }
+@keyframes butterfly-sway { 45% { transform: translateY(-7px) rotate(5deg); } }
+@keyframes wing-flap { 50% { scale: .62 1; } }
+@keyframes bloom { from { opacity: 0; scale: .35; } }
+@keyframes flower-sway { 25% { rotate: -4deg; } 75% { rotate: 4deg; } }
+@keyframes flower-wake { 45% { scale: 1.08; filter: drop-shadow(0 0 .5rem var(--flower-center)); } }
+@keyframes pollen { from { opacity: .9; } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); } }

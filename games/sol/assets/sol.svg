@@ -1,0 +1,20 @@
+<svg viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="sun-body-grad" cx="38%" cy="32%" r="68%">
+      <stop offset="0%" stop-color="#fffde6" />
+      <stop offset="52%" stop-color="#ffe7ae" />
+      <stop offset="100%" stop-color="#f3bf73" />
+    </radialGradient>
+  </defs>
+  <circle cx="110" cy="110" r="50" fill="url(#sun-body-grad)" stroke="#e2a85c" stroke-width="4.2" />
+  <ellipse cx="93" cy="86" rx="15" ry="8.5" transform="rotate(-24 93 86)" fill="#ffffff" fill-opacity="0.52" />
+  <circle cx="84" cy="120" r="7.5" fill="#f8bbd0" opacity="0.52" />
+  <circle cx="136" cy="120" r="7.5" fill="#f8bbd0" opacity="0.52" />
+  <g>
+    <circle cx="94" cy="108" r="3.8" fill="#607d8b" />
+    <circle cx="95.4" cy="106.5" r="1.2" fill="#fffcf5" />
+    <circle cx="126" cy="108" r="3.8" fill="#607d8b" />
+    <circle cx="127.4" cy="106.5" r="1.2" fill="#fffcf5" />
+    <path d="M101 122 Q110 129 119 122" stroke="#607d8b" stroke-width="3.2" stroke-linecap="round" fill="none" />
+  </g>
+</svg>

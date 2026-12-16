@@ -27,7 +27,8 @@ jobs:
         run: |
           aws configure set endpoint_url "$SUPABASE_S3_ENDPOINT"
           aws configure set default.s3.addressing_style path
-          changed_versions=$(git diff --name-only --diff-filter=AM $BEFORE $AFTER -- ':(glob)**/version.txt')
+          changed_versions=$(git diff --name-only --diff-filter=AM --relative=games $BEFORE $AFTER -- ':(glob)games/*/version.txt')
+          cd games
           for changed_version in $changed_versions; do
             game="$(dirname "$changed_version")"
             version="$(cat "$changed_version")"

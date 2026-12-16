@@ -1,78 +1,103 @@
 const stage = document.querySelector(".bubbles");
 const status = stage.querySelector("[role=status]");
-const colors = ["var(--zen-blue)", "var(--zen-pink)", "var(--zen-yellow)", "var(--zen-cream)"];
-const bubbles = [];
-let spawnInterval = 2000;
-let spawnTimer;
+const palettes = [
+  ["#f8bbd08f", "#f8bbd0e6", "#f8bbd0"],
+  ["#cdebfa9e", "#addbf5f2", "#bfe5f8"],
+  ["#ffe0b294", "#ffd699e6", "#ffe0b2"],
+  ["#e1ccf08a", "#d5baebe6", "#e1ccf0"],
+  ["#d0eede94", "#b2e0c8e6", "#c4ead6"],
+];
+const bubbles = new Map();
 let popped = 0;
+let refillTimer;
 
-function scheduleBubble() {
-  clearTimeout(spawnTimer);
-  const delay = spawnInterval * (0.6 + Math.random() * 0.8);
-  spawnTimer = setTimeout(() => {
-    spawnBubble();
-    if (Math.random() > 0.8) setTimeout(spawnBubble, 250);
-    scheduleBubble();
-  }, delay);
+function progression() {
+  if (popped < 4) return { limit: 4, delay: 1650 };
+  if (popped < 10) return { limit: 6, delay: 1450 };
+  if (popped < 18) return { limit: 8, delay: 1250 };
+  return { limit: 9, delay: 1100 };
 }
 
 function spawnBubble() {
+  if (bubbles.size >= progression().limit) return;
   const { clientWidth: width, clientHeight: height } = stage;
-  const size = Math.min(80 + Math.random() * 50, width, height);
-  const margin = width < 600 ? 15 : 40;
-  const x = margin + Math.random() * Math.max(0, width - size - 2 * margin);
-  const y = margin + Math.random() * Math.max(0, height - size - 2 * margin);
-  const color = colors[Math.floor(Math.random() * colors.length)];
+  if (!width || !height) return;
+  const size = Math.min(76 + Math.random() * 36, width, height);
+  const margin = Math.min(width < 600 ? 16 : 42, (width - size) / 2, (height - size) / 2);
+  let position;
+  let bestDistance = -1;
+  for (let attempt = 0; attempt < 6; attempt++) {
+    const x = margin + Math.random() * (width - size - 2 * margin);
+    const y = margin + Math.random() * (height - size - 2 * margin);
+    const distance = [...bubbles.values()].reduce((closest, other) =>
+      Math.min(closest, Math.hypot(x + size / 2 - other.x - other.size / 2,
+        y + size / 2 - other.y - other.size / 2)), Infinity);
+    if (distance > bestDistance) {
+      position = { x, y, size };
+      bestDistance = distance;
+    }
+    if (distance >= size * 1.15) break;
+  }
 
+  const [tint, rim, particle] = palettes[Math.floor(Math.random() * palettes.length)];
   const bubble = document.createElement("button");
   bubble.type = "button";
   bubble.className = "bubble";
-  bubble.setAttribute("aria-label", "Estourar bolha");
-  bubble.style.setProperty("--size", `${size}px`);
-  bubble.style.setProperty("--x", `${x}px`);
-  bubble.style.setProperty("--y", `${y}px`);
-  bubble.style.setProperty("--color", color);
-  onPress(bubble, () => popBubble(bubble, color));
+  bubble.setAttribute("aria-label", "Bolha de sabão. Toque para estourar.");
+  bubble.style.cssText = `--x:${position.x}px; --y:${position.y}px; --size:${size}px; --tint:${tint}; --rim:${rim}`;
+  bubbles.set(bubble, position);
+  onPress(bubble, () => popBubble(bubble, particle));
   stage.append(bubble);
-  bubbles.push(bubble);
-
-  const limit = spawnInterval < 1000 ? 10 : 6;
-  if (bubbles.length > limit) dismiss(bubbles.shift());
 }
 
-function dismiss(bubble) {
-  bubble.dataset.leaving = "";
-  bubble.disabled = true;
-  setTimeout(() => bubble.remove(), 600);
+function effect(className, x, y, color) {
+  const element = document.createElement("span");
+  element.className = className;
+  element.setAttribute("aria-hidden", "true");
+  element.style.cssText = `left:${x}px; top:${y}px; --color:${color}`;
+  stage.append(element);
+  setTimeout(() => element.remove(), 950);
+  return element;
 }
 
 function popBubble(bubble, color) {
-  const index = bubbles.indexOf(bubble);
-  if (index === -1) return;
-
-  playSound("pop");
-  navigator.vibrate?.(10);
-  status.textContent = `Bolhas estouradas: ${++popped}`;
-  spawnInterval = Math.max(600, spawnInterval - 50);
-  scheduleBubble();
-
+  if (!bubbles.delete(bubble)) return;
+  const restoreFocus = document.activeElement === bubble;
   const rect = bubble.getBoundingClientRect();
   const field = stage.getBoundingClientRect();
-  for (let i = 0; i < 8; i++) {
-    const particle = document.createElement("span");
-    particle.className = "particle";
-    particle.setAttribute("aria-hidden", "true");
-    particle.style.left = `${rect.left - field.left - stage.clientLeft + rect.width / 2}px`;
-    particle.style.top = `${rect.top - field.top - stage.clientTop + rect.height / 2}px`;
-    particle.style.setProperty("--dx", `${(Math.random() - 0.5) * 120}px`);
-    particle.style.setProperty("--dy", `${(Math.random() - 0.5) * 120}px`);
-    particle.style.setProperty("--color", color);
-    stage.append(particle);
-    setTimeout(() => particle.remove(), 600);
+  const x = rect.left - field.left - stage.clientLeft + rect.width / 2;
+  const y = rect.top - field.top - stage.clientTop + rect.height / 2;
+  const ring = effect("pop-ring", x, y, color);
+  ring.style.setProperty("--size", `${rect.width}px`);
+
+  for (let index = 0; index < 8; index++) {
+    const angle = (index + Math.random() * .45) * Math.PI / 4;
+    const distance = 25 + Math.random() * 45;
+    const particle = effect("particle", x, y, color);
+    particle.style.setProperty("--dx", `${Math.cos(angle) * distance}px`);
+    particle.style.setProperty("--dy", `${Math.sin(angle) * distance}px`);
   }
 
-  bubbles.splice(index, 1);
-  dismiss(bubble);
+  playSound("pop");
+  status.textContent = `Bolhas estouradas: ${++popped}`;
+  bubble.disabled = true;
+  bubble.dataset.leaving = "";
+  setTimeout(() => bubble.remove(), 550);
+  if (restoreFocus) {
+    const next = bubbles.keys().next().value;
+    (next || stage).focus({ preventScroll: true });
+  }
+  if (bubbles.size === 0) {
+    clearTimeout(refillTimer);
+    refillTimer = setTimeout(() => {
+      if (bubbles.size === 0) spawnBubble();
+    }, 320);
+  }
 }
 
-scheduleBubble();
+function tick() {
+  spawnBubble();
+  setTimeout(tick, progression().delay);
+}
+
+setTimeout(tick, 650);

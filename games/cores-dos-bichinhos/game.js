@@ -1,80 +1,76 @@
 const animalGrid = document.querySelector(".animals");
 const pageNumber = document.querySelector(".page-number");
-const colorAnnouncement = document.querySelector(".color-announcement");
-const colors = [
-  ["Rosa chá", "var(--zen-pink)"],
-  ["Amarelo pêssego", "var(--zen-yellow)"],
-  ["Azul céu", "var(--zen-blue)"],
-  ["Verde musgo", "var(--zen-green)"],
-  ["Creme", "var(--zen-cream)"],
-  ["Lilás", "#e1bee7"],
-  ["Pêssego", "#ffccbc"],
-  ["Menta", "#b2dfdb"],
-];
+const announcement = document.querySelector(".color-announcement");
 const pages = [
   [["gato", "Gato", 2], ["cachorro", "Cachorro", 1], ["coelho", "Coelho", 3], ["passarinho", "Passarinho", 0]],
-  [["tartaruga", "Tartaruga", 0], ["caracol", "Caracol", 1], ["peixe", "Peixe", 3], ["joaninha", "Joaninha", 2]],
-  [["minhoca", "Minhoca", 1], ["ratinho", "Ratinho", 3], ["esquilo", "Esquilo", 0], ["porquinho", "Porquinho", 2]],
+  [["tartaruga", "Tartaruga", 3], ["caracol", "Caracol", 5], ["peixe", "Peixe", 2], ["joaninha", "Joaninha", 0]],
+  [["minhoca", "Minhoca", 7], ["ratinho", "Ratinho", 5], ["esquilo", "Esquilo", 6], ["porquinho", "Porquinho", 0]],
 ];
-
+const themes = [
+  ["Rosa chá", "#f8bbd0", "#eb9eb9", "#c47491", "#fef2f6"],
+  ["Amarelo", "#ffe0a3", "#f3c97b", "#c69445", "#fff8eb"],
+  ["Azul céu", "#cdebfa", "#a7d7f0", "#6ca1bf", "#f0f9fe"],
+  ["Verde", "#cde39e", "#b3cc7d", "#7d9748", "#f5faeb"],
+  ["Creme", "#fff6bd", "#f0e18d", "#c2ab4d", "#fffdf0"],
+  ["Lilás", "#e3c8ec", "#cda8da", "#9b74ab", "#f8f1fb"],
+  ["Pêssego", "#ffd0bc", "#f2b296", "#c48066", "#fff3ee"],
+  ["Menta", "#bde6dc", "#98d3c5", "#61a192", "#eefaf7"],
+];
 let page = 0;
-let activeAnimal;
-let highlightTimer;
 
-function clearHighlight() {
-  clearTimeout(highlightTimer);
-  if (activeAnimal) delete activeAnimal.dataset.active;
-  activeAnimal = undefined;
-}
-
-function makeAnimal([name, label, initialColor]) {
-  let colorIndex = initialColor;
+function makeAnimal([key, name, colorIndex]) {
   const button = document.createElement("button");
   button.type = "button";
   button.className = "animal";
   button.innerHTML = `
-    <svg class="animal-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${animalPaths[name]}</svg>
-    <span class="animal-name"></span><span class="animal-color"></span>
+    <span class="animal-picture">${animalIllustrations[key]}</span>
+    <span class="animal-name">${name}</span>
+    <span class="animal-color"></span>
   `;
-  const icon = button.querySelector(".animal-icon");
+  const picture = button.querySelector(".animal-picture");
   const colorLabel = button.querySelector(".animal-color");
-  button.querySelector(".animal-name").textContent = label;
 
-  function showColor() {
-    const [colorName, value] = colors[colorIndex];
-    icon.style.color = value;
-    colorLabel.textContent = colorName;
-    button.setAttribute("aria-label", `${label}, cor ${colorName}. Toque para mudar a cor`);
+  function applyTheme() {
+    const [color, fill, shade, stroke, background] = themes[colorIndex];
+    button.style.cssText = `--animal-fill:${fill}; --animal-shade:${shade}; --animal-stroke:${stroke}; --animal-bg:${background}`;
+    colorLabel.textContent = color;
+    button.setAttribute("aria-label", `${name}, cor ${color}. Toque para mudar a cor.`);
   }
 
+  let wiggleTimer;
   onPress(button, () => {
-    playSound("pop");
-    colorIndex = (colorIndex + 1) % colors.length;
-    showColor();
-    colorAnnouncement.textContent = `${label}, ${colorLabel.textContent}`;
-    clearHighlight();
-    button.dataset.active = "";
-    activeAnimal = button;
-    highlightTimer = setTimeout(clearHighlight, 1500);
+    colorIndex = (colorIndex + 1) % themes.length;
+    applyTheme();
+    playChime(colorIndex);
+    announcement.textContent = `${name} mudou para ${themes[colorIndex][0]}.`;
+    clearTimeout(wiggleTimer);
+    picture.classList.remove("wiggle");
+    void picture.offsetWidth;
+    picture.classList.add("wiggle");
+    wiggleTimer = setTimeout(() => picture.classList.remove("wiggle"), 650);
   });
-
-  showColor();
+  applyTheme();
   return button;
 }
 
-function drawPage() {
-  clearHighlight();
-  colorAnnouncement.textContent = "";
-  pageNumber.textContent = `${page + 1} de ${pages.length}`;
+function showPage() {
   animalGrid.replaceChildren(...pages[page].map(makeAnimal));
+  pageNumber.setAttribute("aria-label", `Página ${page + 1} de ${pages.length}`);
+  pageNumber.replaceChildren(...pages.map((_, index) => {
+    const dot = document.createElement("span");
+    dot.setAttribute("aria-hidden", "true");
+    dot.toggleAttribute("data-current", index === page);
+    return dot;
+  }));
 }
 
-function goToPage(direction) {
-  page = (page + direction + pages.length) % pages.length;
-  drawPage();
+function changePage(step) {
+  page = (page + step + pages.length) % pages.length;
+  playSound("pop");
+  showPage();
+  announcement.textContent = `Página ${page + 1} de ${pages.length}.`;
 }
 
-onPress(document.querySelector(".previous"), () => goToPage(-1));
-onPress(document.querySelector(".next"), () => goToPage(1));
-drawPage();
+onPress(document.querySelector(".previous"), () => changePage(-1));
+onPress(document.querySelector(".next"), () => changePage(1));
+showPage();

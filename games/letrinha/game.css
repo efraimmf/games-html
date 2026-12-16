@@ -1,0 +1,80 @@
+.vowels {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: clamp(.3rem, 1.7cqh, 1rem);
+  padding: clamp(.45rem, 2.5cqw, 1.3rem);
+  background: radial-gradient(ellipse at 84% 0%, var(--paper), transparent 60%), var(--zen-bg);
+}
+.word-display {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr);
+  place-items: center;
+  gap: .3rem clamp(.5rem, 4cqw, 2rem);
+  width: min(100%, 33rem);
+  min-height: 0;
+  margin-inline: auto;
+}
+.current-vowel {
+  display: grid;
+  place-items: center;
+  width: clamp(2.8rem, min(21cqh, 24cqw), 8.25rem);
+  aspect-ratio: 1;
+  border: 2px solid var(--edge);
+  border-radius: 22%;
+  color: var(--ink);
+  background: var(--paper);
+  font: 800 clamp(1.6rem, min(12cqh, 13cqw), 5rem)/1 "Fredoka", system-ui, sans-serif;
+}
+.word-figure {
+  position: relative;
+  width: 100%;
+  height: min(100%, 15rem);
+  min-height: 0;
+  border: 2px solid white;
+  border-radius: 1.5rem;
+  background: var(--soft);
+}
+.word-figure img { display: block; width: 100%; height: 100%; padding: .3rem; object-fit: contain; }
+.word-figure .play-word { animation: show-word .66s ease-out; }
+.vowel-word {
+  grid-column: 1 / -1;
+  font: 700 clamp(1.25rem, min(6cqw, 8cqh), 2.75rem)/1.15 "Fredoka", system-ui, sans-serif;
+}
+.vowel-word strong { color: var(--ink); }
+.vowel-picker { display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.25rem, 2cqw, .9rem); width: min(100%, 34rem); margin-inline: auto; }
+.vowel-picker button {
+  position: relative;
+  min-height: clamp(2rem, 12cqh, 4.6rem);
+  border: 2px solid white;
+  border-radius: 1rem;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: clamp(1rem, 6cqw, 2rem);
+  font-weight: 800;
+}
+.vowel-picker [aria-pressed="true"] { border-color: var(--edge); }
+.vowel-picker [data-visited]::after { position: absolute; top: .25rem; right: .35rem; font-size: .45em; content: "✦"; }
+.next-words {
+  position: absolute;
+  z-index: 2;
+  top: .4rem;
+  right: .4rem;
+  padding: .4rem .75rem;
+  border-radius: 1rem;
+  color: #4f6875;
+  background: #d4e6a5;
+  box-shadow: 0 2px 7px #607d8b29;
+  font-size: .78rem;
+  font-weight: 700;
+}
+.vowels:has(.next-words:not([hidden])) .word-display { padding-top: 1.55rem; }
+.vowels[data-vowel="A"] { --entry-angle: -3deg; }
+.vowels[data-vowel="E"] { --entry-angle: 7deg; }
+.vowels[data-vowel="I"] { --entry-y: .5rem; }
+.vowels[data-vowel="O"] { --entry-angle: -6deg; }
+.vowels[data-vowel="U"] { --entry-y: .35rem; --entry-angle: -3deg; }
+@keyframes show-word {
+  from { transform: scale(.92); }
+  40% { transform: translateY(var(--entry-y, 0px)) rotate(var(--entry-angle, 0deg)) scale(1.02); }
+  to { transform: none; }
+}

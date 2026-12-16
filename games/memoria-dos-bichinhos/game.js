@@ -1,5 +1,7 @@
 const grid = document.querySelector(".cards");
 const message = document.querySelector(".memory-status");
+const stage = document.querySelector(".memory");
+const progress = stage.querySelector(".memory-progress");
 const restartButton = document.querySelector(".restart");
 const pairCounts = [2, 2, 4, 4, 4, 4, 5, 5, 5, 6];
 const animals = [
@@ -16,15 +18,15 @@ let cards = [];
 let firstCard;
 let matchedPairs = 0;
 let locked = false;
+let initialDeck = true;
 
-function shuffledPairs(count) {
-  const group = animals.slice(0, count);
-  const deck = [...group, ...group];
-  for (let i = deck.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [deck[i], deck[j]] = [deck[j], deck[i]];
+function makeDeck() {
+  if (initialDeck) {
+    initialDeck = false;
+    return [animals[0], animals[1], animals[1], animals[0]];
   }
-  return deck;
+  const group = animals.slice(0, pairCounts[levelIndex]);
+  return shuffle([...group, ...group]);
 }
 
 function makeCard(animal) {
@@ -51,11 +53,22 @@ function flip(card, faceUp) {
   card.button.setAttribute("aria-label", faceUp ? card.animal.label : "Virar carta");
 }
 
+function drawProgress(finished = false) {
+  progress.replaceChildren(...pairCounts.map((_, index) => {
+    const dot = document.createElement("span");
+    dot.toggleAttribute("data-current", index === levelIndex);
+    dot.toggleAttribute("data-complete", finished || index < levelIndex);
+    return dot;
+  }));
+}
+
 function drawLevel(focusCard = false) {
-  cards = shuffledPairs(pairCounts[levelIndex]).map(makeCard);
+  delete stage.dataset.finished;
+  drawProgress();
+  cards = makeDeck().map(makeCard);
   grid.dataset.count = cards.length;
   grid.replaceChildren(...cards.map((card) => card.button));
-  message.textContent = "";
+  message.textContent = `Nível ${levelIndex + 1} de ${pairCounts.length}`;
   firstCard = undefined;
   matchedPairs = 0;
   locked = false;
@@ -67,7 +80,10 @@ function finishLevel() {
   playSound("success");
   if (levelIndex === pairCounts.length - 1) {
     message.textContent = "Você encontrou todos os bichinhos!";
+    stage.dataset.finished = "";
+    drawProgress(true);
     restartButton.hidden = false;
+    if (grid.contains(document.activeElement)) restartButton.focus({ preventScroll: true });
     return;
   }
 
@@ -78,7 +94,7 @@ function finishLevel() {
       levelIndex++;
       drawLevel(grid.contains(document.activeElement));
     }, 600);
-  }, 1100);
+  }, 1150);
 }
 
 function turnCard(card) {
@@ -94,28 +110,33 @@ function turnCard(card) {
   firstCard = undefined;
   if (previousCard.animal === card.animal) {
     matchedPairs++;
+    card.button.dataset.matched = "";
+    previousCard.button.dataset.matched = "";
     if (matchedPairs === pairCounts[levelIndex]) finishLevel();
+    else playChime(matchedPairs + 1);
     return;
   }
 
   locked = true;
   setTimeout(() => {
+    playMismatch();
     flip(previousCard, false);
     flip(card, false);
     locked = false;
-  }, 1200);
+  }, 1150);
 }
 
 onPress(restartButton, (event) => {
   if (restartButton.hidden) return;
   const focusCard = event.type === "click";
+  playChime(0);
   restartButton.hidden = true;
   message.textContent = "";
   for (const card of cards) flip(card, false);
   setTimeout(() => {
     levelIndex = 0;
     drawLevel(focusCard);
-  }, 600);
+  }, 550);
 });
 
 drawLevel();

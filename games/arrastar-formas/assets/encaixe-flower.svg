@@ -1,0 +1,21 @@
+<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="socket-clip-flower-20">
+      <path d="M50 38 C32 9 11 30 40 48 C11 66 32 87 50 58 C68 87 89 66 60 48 C89 30 68 9 50 38 Z" />
+    </clipPath>
+  </defs>
+  <g transform="translate(0, 2)" fill="none" stroke="#f7ebd8" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8">
+    <path d="M50 38 C32 9 11 30 40 48 C11 66 32 87 50 58 C68 87 89 66 60 48 C89 30 68 9 50 38 Z" />
+  </g>
+  <g fill="#cdb086" stroke="#b5956a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M50 38 C32 9 11 30 40 48 C11 66 32 87 50 58 C68 87 89 66 60 48 C89 30 68 9 50 38 Z" />
+  </g>
+  <g clip-path="url(#socket-clip-flower-20)">
+    <g transform="translate(0, 5)" fill="none" stroke="#9e7f55" stroke-width="7" stroke-linejoin="round" opacity="0.24">
+      <path d="M50 38 C32 9 11 30 40 48 C11 66 32 87 50 58 C68 87 89 66 60 48 C89 30 68 9 50 38 Z" />
+    </g>
+  </g>
+  <g fill="none" stroke="#9c7e58" stroke-width="2.4" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round" opacity="0.42">
+    <path d="M50 38 C32 9 11 30 40 48 C11 66 32 87 50 58 C68 87 89 66 60 48 C89 30 68 9 50 38 Z" />
+  </g>
+</svg>

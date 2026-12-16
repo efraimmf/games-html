@@ -16,13 +16,20 @@
       <h1>Arrastar Formas</h1>
       <p>Arraste cada forma até a silhueta correspondente.</p>
     </header>
+    <div class="player-controls" role="group" aria-label="Controles do jogo">
+      <button type="button" class="sound-toggle" aria-pressed="false">Som ligado</button>
+      <button type="button" class="fullscreen-toggle" aria-pressed="false">Tela cheia</button>
+    </div>
     <section class="stage shapes" aria-label="Tabuleiro de encaixe">
       <span class="sun" aria-hidden="true"></span>
       <span class="cloud" aria-hidden="true"></span>
       <p class="round" role="status"></p>
       <div class="pieces"></div>
       <div class="targets"></div>
-      <p class="celebration" role="status"></p>
+      <div class="shape-finish">
+        <p class="celebration" role="status"></p>
+        <button type="button" class="restart" hidden>Jogar de novo</button>
+      </div>
     </section>
   </main>
   <audio data-sound="pop" data-volume="0.7" src="assets/pop.mp3" preload="auto"></audio>

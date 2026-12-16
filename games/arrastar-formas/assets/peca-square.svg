@@ -1,0 +1,25 @@
+<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 5px 8px rgba(124, 96, 62, 0.2))">
+  <defs>
+    <linearGradient id="wood-grad-square-3" x1="18%" y1="10%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#dcebb2" />
+      <stop offset="100%" stop-color="#bfd384" />
+    </linearGradient>
+    <clipPath id="wood-clip-square-3">
+      <rect x="13" y="11" width="74" height="74" rx="16" ry="16" />
+    </clipPath>
+  </defs>
+  <g transform="translate(0, 4.5)" fill="#98ac5e" stroke="#98ac5e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="13" y="11" width="74" height="74" rx="16" ry="16" />
+  </g>
+  <g fill="url(#wood-grad-square-3)" stroke="#9ab060" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="13" y="11" width="74" height="74" rx="16" ry="16" />
+  </g>
+  <g clip-path="url(#wood-clip-square-3)" opacity="0.16" stroke="#8a6c4c" stroke-width="1.6" fill="none">
+    <path d="M6 28 Q50 22 94 30" />
+    <path d="M6 48 Q50 54 94 46" />
+    <path d="M6 68 Q50 63 94 71" />
+  </g>
+  <g clip-path="url(#wood-clip-square-3)">
+    <ellipse cx="38" cy="28" rx="20" ry="9" transform="rotate(-18 38 28)" fill="#ffffff" opacity="0.34" />
+  </g>
+</svg>

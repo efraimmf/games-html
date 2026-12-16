@@ -1,0 +1,17 @@
+<svg viewBox="0 0 180 180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="90" cy="156" rx="56" ry="13" fill="#d4e6a5" />
+  <ellipse cx="90" cy="158" rx="44" ry="9" fill="#ABBB6C" opacity="0.55" />
+  <path d="M80 154 L83 102 C83 98 97 98 97 102 L100 154 C94 157 86 157 80 154 Z" fill="#c6a382" stroke="#a78465" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M94 126 Q108 118 113 109" fill="none" stroke="#a78465" stroke-width="5" stroke-linecap="round" />
+  <circle cx="58" cy="86" r="28" fill="#a5ba6a" stroke="#8aa152" stroke-width="3.5" />
+  <circle cx="122" cy="86" r="28" fill="#9bb160" stroke="#8aa152" stroke-width="3.5" />
+  <circle cx="72" cy="58" r="30" fill="#b4c979" stroke="#8aa152" stroke-width="3.5" />
+  <circle cx="109" cy="58" r="29" fill="#a8bd6e" stroke="#8aa152" stroke-width="3.5" />
+  <circle cx="90" cy="48" r="31" fill="#bdd184" stroke="#8aa152" stroke-width="3.5" />
+  <circle cx="90" cy="78" r="34" fill="#b1c676" />
+  <ellipse cx="78" cy="42" rx="14" ry="7.5" transform="rotate(-18 78 42)" fill="#eef7cf" opacity="0.7" />
+  <circle cx="64" cy="78" r="6.5" fill="#f8bbd0" stroke="#d88fa8" stroke-width="2" />
+  <circle cx="114" cy="68" r="6" fill="#ffe0b2" stroke="#dba561" stroke-width="2" />
+  <circle cx="92" cy="92" r="5.5" fill="#fff9c4" stroke="#d8c16b" stroke-width="2" />
+  <circle cx="80" cy="58" r="5" fill="#f8bbd0" stroke="#d88fa8" stroke-width="2" />
+</svg>

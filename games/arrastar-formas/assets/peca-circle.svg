@@ -1,0 +1,25 @@
+<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 5px 8px rgba(124, 96, 62, 0.2))">
+  <defs>
+    <linearGradient id="wood-grad-circle-1" x1="18%" y1="10%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#fbd0de" />
+      <stop offset="100%" stop-color="#f4adc4" />
+    </linearGradient>
+    <clipPath id="wood-clip-circle-1">
+      <circle cx="50" cy="48" r="39" />
+    </clipPath>
+  </defs>
+  <g transform="translate(0, 4.5)" fill="#d788a3" stroke="#d788a3" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="50" cy="48" r="39" />
+  </g>
+  <g fill="url(#wood-grad-circle-1)" stroke="#d992aa" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+    <circle cx="50" cy="48" r="39" />
+  </g>
+  <g clip-path="url(#wood-clip-circle-1)" opacity="0.16" stroke="#8a6c4c" stroke-width="1.6" fill="none">
+    <path d="M6 28 Q50 22 94 30" />
+    <path d="M6 48 Q50 54 94 46" />
+    <path d="M6 68 Q50 63 94 71" />
+  </g>
+  <g clip-path="url(#wood-clip-circle-1)">
+    <ellipse cx="38" cy="28" rx="20" ry="9" transform="rotate(-18 38 28)" fill="#ffffff" opacity="0.34" />
+  </g>
+</svg>

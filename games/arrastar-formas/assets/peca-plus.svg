@@ -1,0 +1,25 @@
+<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" style="filter: drop-shadow(0 5px 8px rgba(124, 96, 62, 0.2))">
+  <defs>
+    <linearGradient id="wood-grad-plus-11" x1="18%" y1="10%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#ffe6bf" />
+      <stop offset="100%" stop-color="#f6c88a" />
+    </linearGradient>
+    <clipPath id="wood-clip-plus-11">
+      <path d="M37 11 H63 Q66 11 66 14 V34 H86 Q89 34 89 37 V60 Q89 63 86 63 H66 V83 Q66 86 63 86 H37 Q34 86 34 83 V63 H14 Q11 63 11 60 V37 Q11 34 14 34 H34 V14 Q34 11 37 11 Z" />
+    </clipPath>
+  </defs>
+  <g transform="translate(0, 4.5)" fill="#d49f5c" stroke="#d49f5c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M37 11 H63 Q66 11 66 14 V34 H86 Q89 34 89 37 V60 Q89 63 86 63 H66 V83 Q66 86 63 86 H37 Q34 86 34 83 V63 H14 Q11 63 11 60 V37 Q11 34 14 34 H34 V14 Q34 11 37 11 Z" />
+  </g>
+  <g fill="url(#wood-grad-plus-11)" stroke="#d8a564" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M37 11 H63 Q66 11 66 14 V34 H86 Q89 34 89 37 V60 Q89 63 86 63 H66 V83 Q66 86 63 86 H37 Q34 86 34 83 V63 H14 Q11 63 11 60 V37 Q11 34 14 34 H34 V14 Q34 11 37 11 Z" />
+  </g>
+  <g clip-path="url(#wood-clip-plus-11)" opacity="0.16" stroke="#8a6c4c" stroke-width="1.6" fill="none">
+    <path d="M6 28 Q50 22 94 30" />
+    <path d="M6 48 Q50 54 94 46" />
+    <path d="M6 68 Q50 63 94 71" />
+  </g>
+  <g clip-path="url(#wood-clip-plus-11)">
+    <ellipse cx="38" cy="28" rx="20" ry="9" transform="rotate(-18 38 28)" fill="#ffffff" opacity="0.34" />
+  </g>
+</svg>

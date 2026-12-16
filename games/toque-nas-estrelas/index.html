@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toque nas Estrelas | PlayZulo</title>
+  <meta name="description" content="Toque nas estrelas para vê-las brilhar e ouvir notas suaves.">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="assets/runtime.js"></script>
+  <script defer src="assets/illustrations.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="player">
+    <header class="player-heading">
+      <h1>Toque nas Estrelas</h1>
+      <p>Toque nas estrelas para vê-las brilhar e ouvir notas suaves.</p>
+    </header>
+    <div class="player-controls" role="group" aria-label="Controles do jogo">
+      <button type="button" class="sound-toggle" aria-pressed="false">Som ligado</button>
+      <button type="button" class="fullscreen-toggle" aria-pressed="false">Tela cheia</button>
+    </div>
+    <section class="stage star-field" aria-label="Céu com lua e estrelas">
+      <svg class="moon" viewBox="0 0 80 80" aria-hidden="true">
+        <path d="M52 14 A26 26 0 1 0 66 54 A22 22 0 1 1 52 14 Z" fill="#fff9c4" stroke="#dfca78" stroke-width="3" stroke-linejoin="round" />
+      </svg>
+      <span class="night-cloud first" aria-hidden="true"></span>
+      <span class="night-cloud second" aria-hidden="true"></span>
+      <span class="night-hill" aria-hidden="true"></span>
+      <div class="stars"></div>
+      <p class="sr-only" role="status"></p>
+    </section>
+  </main>
+  <audio data-sound="pop" data-volume="0.7" src="assets/pop.mp3" preload="auto"></audio>
+  <audio data-sound="success" data-volume="0.5" src="assets/success.mp3" preload="auto"></audio>
+</body>
+</html>

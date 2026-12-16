@@ -1,0 +1,43 @@
+.sky { background: linear-gradient(#b7ddf5, #daf3ff 60%, #fdf6df); }
+.sky .scene-cloud.first { top: 11%; left: 5%; }
+.sky .scene-cloud.second { top: 21%; right: 3%; --drift: -1.25rem; --drift-duration: 29s; opacity: .72; }
+.meadow { inset: auto 0 0; height: 55%; }
+.tree { position: absolute; bottom: 14%; width: min(17%, 5rem); transform-origin: bottom; pointer-events: none; animation: tree-sway 7.5s ease-in-out infinite; }
+.tree.first { left: 8%; }
+.tree.second { right: 8%; bottom: 17%; width: min(14%, 4.5rem); animation-delay: .8s; }
+
+.storybook-sun, .bird, .plane, .sun-mote { position: absolute; translate: -50% -50%; }
+.storybook-sun {
+  z-index: 2;
+  width: clamp(4.2rem, min(29cqw, 38cqh), 12rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  transition: left 1.25s ease-in-out, top 1.25s ease-in-out;
+}
+.storybook-sun::before {
+  position: absolute;
+  inset: -18%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fffbe0f2 0%, #ffe0b294 48%, transparent 74%);
+  opacity: .75;
+  transition: scale .65s ease, opacity .65s ease;
+  content: "";
+}
+.storybook-sun img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sun-rays { animation: sun-rotate 36s linear infinite; }
+.sun-smile { opacity: 0; transition: opacity .45s ease; }
+.sky[data-shining] .storybook-sun::before { scale: 1.25; opacity: 1; }
+.sky[data-shining] .sun-smile { opacity: 1; }
+.sun-mote { z-index: 3; color: var(--light); pointer-events: none; text-shadow: 0 0 3px #d9a056; animation: sun-mote 1.15s var(--delay) ease-out both; }
+
+.bird, .plane { z-index: 4; border-radius: .65rem; }
+.bird { width: clamp(2rem, 9cqw, 4.5rem); }
+.plane { width: clamp(3rem, 13cqw, 7.25rem); }
+.bird svg, .plane svg { display: block; width: 100%; overflow: visible; scale: var(--direction) 1; }
+.bird[data-phase="flying"] svg, .bird[data-phase="taking-off"] svg, .bird[data-phase="landing"] svg { animation: wing-flight 1.2s ease-in-out infinite; }
+.bird:not([data-phase="perched"]) svg > g:first-child { opacity: 0; }
+
+@keyframes tree-sway { 50% { rotate: 2deg; } }
+@keyframes sun-rotate { to { rotate: 360deg; } }
+@keyframes sun-mote { from { opacity: 0; } 20% { opacity: .85; } to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.65) rotate(24deg); } }
+@keyframes wing-flight { 50% { translate: 0 -2px; } }

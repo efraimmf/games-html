@@ -1,0 +1,8 @@
+<svg viewBox="0 0 180 180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <ellipse cx="90" cy="144" rx="54" ry="10" fill="#ebe1c8" opacity="0.65" />
+  <g transform="rotate(-14 90 92)">
+    <path d="M52 74 C36 62 22 76 32 90 C20 102 36 120 52 106 L128 106 C144 120 160 102 148 90 C158 76 144 62 128 74 Z" fill="#fffaf0" stroke="#d5c29e" stroke-width="4.2" stroke-linejoin="round" />
+    <path d="M62 84 H116" stroke="#ffffff" stroke-width="6" stroke-linecap="round" opacity="0.85" />
+    <path d="M58 100 H122" stroke="#f0e4cc" stroke-width="4" stroke-linecap="round" opacity="0.7" />
+  </g>
+</svg>

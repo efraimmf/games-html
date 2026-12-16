@@ -1,0 +1,53 @@
+.star-field { background: linear-gradient(#1f2f47, #2d4363 52%, #445e82); }
+.distant-star, .night-cloud, .moon, .night-hill { position: absolute; pointer-events: none; }
+.distant-star {
+  width: var(--size);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--light);
+  box-shadow: 0 0 6px var(--light);
+  animation: twinkle var(--duration) var(--delay) ease-in-out infinite;
+}
+.moon {
+  top: 5%;
+  right: 5%;
+  width: clamp(2.25rem, 15cqw, 5rem);
+  filter: drop-shadow(0 0 .75rem #fff9c46e);
+  animation: moon-float 6s ease-in-out infinite;
+}
+.night-cloud { width: 22%; height: 7%; border-radius: 50%; background: #b9cfe829; filter: blur(2px); animation: cloud-drift 14s ease-in-out infinite; }
+.night-cloud.first { top: 14%; left: 6%; }
+.night-cloud.second { top: 36%; right: 18%; --drift: -.7rem; opacity: .8; }
+.night-hill { left: -9%; bottom: -5%; width: 118%; height: 23%; border-radius: 50% 50% 0 0; background: #2a3c54e6; }
+.night-hill::after { position: absolute; inset: 35% 0 0; border-radius: 55% 60% 0 0; background: #1f2e44f5; content: ""; }
+.stars { position: absolute; inset: 0; }
+.play-star {
+  position: absolute;
+  width: clamp(2rem, min(var(--size), 22cqw, 25cqh), 5.25rem);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  transition: left 1.15s ease-in-out, top 1.15s ease-in-out;
+}
+.play-star svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: star-float var(--duration) var(--delay) ease-in-out infinite;
+  filter: drop-shadow(0 2px 5px #121f3659);
+}
+.play-star[aria-pressed="true"] svg { filter: drop-shadow(0 0 .55rem var(--glow)); }
+.star-mote {
+  position: absolute;
+  width: var(--size);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  pointer-events: none;
+  animation: mini-star .9s ease-out forwards;
+}
+.star-mote svg { display: block; width: 100%; }
+
+@keyframes twinkle { 0%, 100% { opacity: .22; } 50% { opacity: .78; } }
+@keyframes moon-float { 50% { translate: 0 -4px; } }
+@keyframes star-float { 50% { translate: 0 -4px; rotate: 3deg; } }
+@keyframes mini-star { from { opacity: .95; } to { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(25deg) scale(.4); } }

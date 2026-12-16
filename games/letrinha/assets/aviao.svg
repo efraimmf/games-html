@@ -1,0 +1,11 @@
+<svg viewBox="0 0 180 180" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <path d="M26 140 H150 C158 140 164 134 164 127 C164 120 158 115 151 115 C148 106 138 101 128 103 C122 96 110 96 104 104 C98 102 92 106 90 112 C82 110 74 114 71 121 C64 117 53 119 48 126 C40 125 32 130 26 140 Z" fill="#ffffff" opacity="0.82" />
+  <path d="M42 86 L28 60 L54 68 L62 84 Z" fill="#ffe0b2" stroke="#d8a35c" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M84 74 L68 42 L104 48 L112 74 Z" fill="#f8bbd0" stroke="#d48ba5" stroke-width="3.5" stroke-linejoin="round" />
+  <path d="M36 92 C42 74 72 68 118 70 C142 71 156 80 156 92 C156 104 142 112 116 112 C72 112 42 108 36 92 Z" fill="#d4e6a5" stroke="#8fa557" stroke-width="4" stroke-linejoin="round" />
+  <circle cx="88" cy="88" r="8" fill="#e0f7ff" stroke="#7ea8c2" stroke-width="3" />
+  <circle cx="112" cy="88" r="8" fill="#e0f7ff" stroke="#7ea8c2" stroke-width="3" />
+  <path d="M82 102 L64 130 L102 124 L112 102 Z" fill="#f8bbd0" stroke="#d48ba5" stroke-width="3.5" stroke-linejoin="round" />
+  <ellipse cx="158" cy="92" rx="4.5" ry="18" fill="#fff9c4" stroke="#d8b85c" stroke-width="2.8" />
+  <circle cx="156" cy="92" r="5" fill="#ffe0b2" stroke="#d8a35c" stroke-width="2.8" />
+</svg>

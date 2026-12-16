@@ -3,21 +3,14 @@ const pieces = board.querySelector(".pieces");
 const targets = board.querySelector(".targets");
 const roundLabel = board.querySelector(".round");
 const celebration = board.querySelector(".celebration");
-const svgNamespace = "http://www.w3.org/2000/svg";
+const restart = board.querySelector(".restart");
+const totalRounds = 11;
 
 const shapes = [
-  ["circle", "Círculo", "var(--zen-pink)", "circle", { cx: 48, cy: 48, r: 44 }],
-  ["square", "Quadrado", "var(--zen-yellow)", "rect", { x: 4, y: 4, width: 88, height: 88, rx: 14 }],
-  ["triangle", "Triângulo", "var(--zen-green)", "polygon", { points: "48,4 92,92 4,92" }],
-  ["star", "Estrela", "#b2ebf2", "polygon", { points: "48,5 61,35 94,35 68,54 78,85 48,65 18,85 28,54 2,35 35,35" }],
-  ["diamond", "Losango", "#e1bee7", "polygon", { points: "48,5 92,48 48,91 4,48" }],
-  ["plus", "Sinal de Mais", "#ffcc80", "polygon", { points: "32,4 64,4 64,32 92,32 92,64 64,64 64,92 32,92 32,64 4,64 4,32 32,32" }],
-  ["egg", "Ovo", "#ffab91", "path", { d: "M48 8C68 8 84 40 84 64C84 84 66 90 48 90C30 90 12 84 12 64C12 40 28 8 48 8Z" }],
-  ["pentagon", "Pentágono", "#a5d6a7", "polygon", { points: "48,4 92,38 75,92 21,92 4,38" }],
-  ["blob", "Amoeba", "#bcaaa4", "path", { d: "M55 12C85 10 92 40 80 65S80 90 45 88 8 60 18 35 25 14 55 12Z" }],
-  ["flower", "Flor", "#f48fb1", "path", { d: "M48 38C25 5 5 25 38 48 5 71 25 91 48 58 71 91 91 71 58 48 91 25 71 5 48 38Z" }],
-  ["star4", "Estrela Guia", "#90caf9", "polygon", { points: "48,4 56,40 92,48 56,56 48,92 40,56 4,48 40,40" }],
-].map(([id, label, color, tag, attributes]) => ({ id, label, color, tag, attributes }));
+  ["circle", "Círculo"], ["square", "Quadrado"], ["triangle", "Triângulo"],
+  ["star", "Estrela"], ["diamond", "Losango"], ["plus", "Mais"], ["egg", "Ovo"],
+  ["pentagon", "Pentágono"], ["blob", "Nuvem"], ["flower", "Flor"], ["star4", "Estrela Guia"],
+].map(([id, label]) => ({ id, label }));
 
 const advancedIds = ["blob", "egg", "flower", "star4"];
 const xPositions = {
@@ -26,22 +19,18 @@ const xPositions = {
   5: [20, 50, 80, 35, 65],
 };
 const startRows = { 3: [25, 25, 25], 4: [15, 15, 36, 36], 5: [15, 15, 15, 36, 36] };
-const targetRows = { 3: [78, 78, 78], 4: [66, 66, 88, 88], 5: [66, 66, 66, 88, 88] };
+const targetRows = { 3: [50, 50, 50], 4: [26, 26, 74, 74], 5: [26, 26, 26, 74, 74] };
 
 let round = 1;
 let drag;
 let selectedPiece;
 
-function shuffle(items) {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
-  }
-  return result;
-}
+let matchCount = 0;
+let mismatchTimer;
+let wrongTarget;
 
 function roundShapes() {
+  if (round === 1) return shapes.slice(0, 3);
   if (round <= 3) return shuffle(shapes.slice(0, 5)).slice(0, 3);
   if (round <= 7) return shuffle(shapes.slice(0, 8)).slice(0, 4);
 
@@ -51,23 +40,24 @@ function roundShapes() {
   return shuffle([...guaranteed, ...rest.slice(0, 3)]);
 }
 
-function shapeIcon(shape, outline = false) {
-  const svg = document.createElementNS(svgNamespace, "svg");
-  svg.setAttribute("viewBox", "0 0 96 96");
-  svg.setAttribute("aria-hidden", "true");
-  const figure = document.createElementNS(svgNamespace, shape.tag);
-  for (const [key, value] of Object.entries(shape.attributes)) figure.setAttribute(key, value);
+function shapeIcon(shape, socket = false) {
+  const image = new Image();
+  image.src = `assets/${socket ? "encaixe" : "peca"}-${shape.id}.svg`;
+  image.alt = "";
+  image.draggable = false;
+  return image;
+}
 
-  figure.setAttribute("fill", outline ? "none" : shape.color);
-  if (outline) {
-    figure.setAttribute("stroke", "var(--zen-gray)");
-    figure.setAttribute("stroke-width", "4");
-    figure.setAttribute("stroke-dasharray", "8 8");
-    figure.setAttribute("stroke-linejoin", "round");
-    figure.setAttribute("opacity", ".45");
-  }
-  svg.append(figure);
-  return svg;
+function indicateMismatch(target) {
+  playMismatch();
+  clearTimeout(mismatchTimer);
+  if (wrongTarget) delete wrongTarget.dataset.wrong;
+  wrongTarget = target;
+  wrongTarget.dataset.wrong = "";
+  mismatchTimer = setTimeout(() => {
+    delete wrongTarget.dataset.wrong;
+    wrongTarget = undefined;
+  }, 520);
 }
 
 function position(element, index, total, rows) {
@@ -79,7 +69,7 @@ function matchShape(piece, target) {
   if (!piece.isConnected || target.disabled) return;
 
   const focusInBoard = document.activeElement === piece || document.activeElement === target;
-  playSound("success");
+  matchCount++;
   target.replaceChildren(piece.firstElementChild);
   target.dataset.matched = "";
   target.disabled = true;
@@ -88,19 +78,30 @@ function matchShape(piece, target) {
 
   const nextPiece = pieces.querySelector("button");
   if (nextPiece) {
+    playChime(matchCount);
     if (focusInBoard) nextPiece.focus({ preventScroll: true });
     return;
   }
 
-  celebration.textContent = "Parabéns!";
+  playSound("success");
+  celebration.textContent = "Muito bem!";
   celebration.dataset.visible = "";
+  if (round === totalRounds) {
+    setTimeout(() => {
+      playNumberMelody(10);
+      celebration.textContent = "Parabéns! Você encaixou todas as formas.";
+      restart.hidden = false;
+      if (focusInBoard && document.activeElement === document.body) restart.focus();
+    }, 1050);
+    return;
+  }
   window.setTimeout(() => {
-    round = round % 11 + 1;
+    round++;
     drawRound();
     if (focusInBoard && document.activeElement === document.body) {
       pieces.querySelector("button").focus({ preventScroll: true });
     }
-  }, 2000);
+  }, 1850);
 }
 
 function selectPiece(piece) {
@@ -118,16 +119,25 @@ function moveDrag(event) {
 function endDrag(event, checkMatch) {
   if (drag?.pointerId !== event.pointerId) return;
 
-  const { piece, target } = drag;
+  const { piece } = drag;
   if (checkMatch) moveDrag(event);
   drag = undefined;
   const pieceRect = piece.getBoundingClientRect();
-  const targetRect = target.getBoundingClientRect();
   const x = pieceRect.left + pieceRect.width / 2;
   const y = pieceRect.top + pieceRect.height / 2;
-  if (checkMatch && x >= targetRect.left && x <= targetRect.right && y >= targetRect.top && y <= targetRect.bottom) {
-    matchShape(piece, target);
-    return;
+  if (checkMatch) {
+    const nearby = [...targets.querySelectorAll("button:not(:disabled)")].map((target) => {
+      const bounds = target.getBoundingClientRect();
+      const correct = target.dataset.shape === piece.dataset.shape;
+      const distance = Math.hypot(x - bounds.left - bounds.width / 2, y - bounds.top - bounds.height / 2);
+      return { target, correct, distance, tolerance: bounds.width * (correct ? .62 : .52) };
+    }).filter(({ distance, tolerance }) => distance <= tolerance)
+      .sort((first, second) => first.distance - second.distance)[0];
+    if (nearby?.correct) {
+      matchShape(piece, nearby.target);
+      return;
+    }
+    if (nearby) indicateMismatch(nearby.target);
   }
 
   delete piece.dataset.dragging;
@@ -156,7 +166,7 @@ function makePiece(shape, target, index, total) {
     if (event.button !== 0 || drag) return;
     selectPiece(null);
     playSound("pop");
-    drag = { piece, target, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    drag = { piece, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
     piece.dataset.dragging = "";
     piece.setPointerCapture(event.pointerId);
   });
@@ -169,13 +179,21 @@ function makePiece(shape, target, index, total) {
 }
 
 function drawRound() {
-  roundLabel.textContent = `Rodada ${round}`;
+  roundLabel.textContent = `Rodada ${round} de ${totalRounds}`;
+  matchCount = 0;
+  restart.hidden = true;
   celebration.textContent = "";
   delete celebration.dataset.visible;
   const active = roundShapes();
   const targetMap = new Map();
 
-  targets.replaceChildren(...shuffle(active).map((shape, index) => {
+  const starts = round === 1 ? active : shuffle(active);
+  let sockets = round === 1 ? [...active.slice(1), active[0]] : shuffle(active);
+  if (sockets.every((shape, index) => shape === starts[index])) {
+    sockets = [...sockets.slice(1), sockets[0]];
+  }
+
+  targets.replaceChildren(...sockets.map((shape, index) => {
     const target = document.createElement("button");
     target.type = "button";
     target.className = "target";
@@ -184,15 +202,24 @@ function drawRound() {
     target.append(shapeIcon(shape, true));
     position(target, index, active.length, targetRows);
     target.addEventListener("click", () => {
-      if (!drag && selectedPiece?.dataset.shape === shape.id) matchShape(selectedPiece, target);
+      if (drag || !selectedPiece) return;
+      if (selectedPiece.dataset.shape === shape.id) matchShape(selectedPiece, target);
+      else indicateMismatch(target);
     });
     targetMap.set(shape.id, target);
     return target;
   }));
 
-  pieces.replaceChildren(...shuffle(active).map((shape, index) =>
+  pieces.replaceChildren(...starts.map((shape, index) =>
     makePiece(shape, targetMap.get(shape.id), index, active.length),
   ));
 }
+
+onPress(restart, (event) => {
+  round = 1;
+  playChime(0);
+  drawRound();
+  if (event.type === "click") pieces.querySelector("button").focus();
+});
 
 drawRound();

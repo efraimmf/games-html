@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>As Vogais | PlayZulo</title>
+  <meta name="description" content="Toque nas vogais para descobrir palavras e figuras.">
+  <link rel="stylesheet" href="assets/base.css">
+  <link rel="stylesheet" href="game.css">
+  <script defer src="assets/runtime.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main class="player">
+    <header class="player-heading">
+      <h1>As Vogais</h1>
+      <p>Toque nas vogais para descobrir palavras e figuras.</p>
+    </header>
+    <div class="player-controls" role="group" aria-label="Controles do jogo">
+      <button type="button" class="sound-toggle" aria-pressed="false">Som ligado</button>
+      <button type="button" class="fullscreen-toggle" aria-pressed="false">Tela cheia</button>
+    </div>
+    <section class="stage vowels" aria-label="Jogo das vogais">
+      <div class="word-display">
+        <button class="current-vowel" type="button"></button>
+        <button class="word-figure" type="button"><img alt="" draggable="false"></button>
+        <p class="vowel-word" aria-live="polite"></p>
+      </div>
+      <button class="next-words" type="button" hidden>Próximas palavras</button>
+      <div class="vowel-picker" role="group" aria-label="Escolha uma vogal"></div>
+    </section>
+  </main>
+  <audio data-sound="pop" data-volume="0.7" src="assets/pop.mp3" preload="auto"></audio>
+  <audio data-sound="success" data-volume="0.5" src="assets/success.mp3" preload="auto"></audio>
+</body>
+</html>

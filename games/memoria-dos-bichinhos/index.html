@@ -16,7 +16,12 @@
       <h1>Memória dos Bichinhos</h1>
       <p>Vire as cartas e encontre os pares de bichinhos.</p>
     </header>
+    <div class="player-controls" role="group" aria-label="Controles do jogo">
+      <button type="button" class="sound-toggle" aria-pressed="false">Som ligado</button>
+      <button type="button" class="fullscreen-toggle" aria-pressed="false">Tela cheia</button>
+    </div>
     <section class="stage memory" aria-label="Tabuleiro da memória">
+      <div class="memory-progress" aria-hidden="true"></div>
       <div class="cards" aria-label="Cartas"></div>
       <div class="memory-footer">
         <p class="memory-status" role="status"></p>

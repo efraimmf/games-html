@@ -1,0 +1,37 @@
+<svg viewBox="0 0 1200 680" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M0 365 Q280 285 590 340 T1200 325 L1200 680 L0 680 Z" fill="#d3e5bc" />
+  <g fill="#f7ecd8" stroke="#dfcaa8" stroke-width="3.5" stroke-linejoin="round">
+    <rect x="40" y="346" width="520" height="10" rx="5" />
+    <rect x="40" y="376" width="520" height="10" rx="5" />
+    <path d="M70 404 V332 Q82 314 94 332 V404 Z" />
+    <path d="M128 404 V332 Q140 314 152 332 V404 Z" />
+    <path d="M186 404 V332 Q198 314 210 332 V404 Z" />
+    <path d="M244 404 V332 Q256 314 268 332 V404 Z" />
+    <path d="M302 404 V332 Q314 314 326 332 V404 Z" />
+    <path d="M360 404 V332 Q372 314 384 332 V404 Z" />
+    <path d="M418 404 V332 Q430 314 442 332 V404 Z" />
+    <path d="M476 404 V332 Q488 314 500 332 V404 Z" />
+    <path d="M534 404 V332 Q546 314 558 332 V404 Z" />
+  </g>
+  <path d="M0 415 Q340 355 680 402 T1200 385 L1200 680 L0 680 Z" fill="#bdd18c" />
+  <path d="M0 468 Q320 422 650 458 T1200 445 L1200 680 L0 680 Z" fill="#a9be72" />
+  <path d="M585 408 C540 468 425 540 375 680 L690 680 C640 555 645 470 638 408 Z" fill="#f8efdd" opacity="0.92" />
+  <g fill="#e6d6bc" opacity="0.8">
+    <ellipse cx="595" cy="458" rx="18" ry="7" />
+    <ellipse cx="560" cy="496" rx="22" ry="8.5" />
+    <ellipse cx="606" cy="522" rx="19" ry="7.5" />
+    <ellipse cx="536" cy="558" rx="25" ry="9.5" />
+    <ellipse cx="585" cy="592" rx="26" ry="10" />
+    <ellipse cx="518" cy="634" rx="28" ry="11" />
+  </g>
+  <g fill="#9cb365">
+    <circle cx="45" cy="435" r="78" />
+    <circle cx="135" cy="452" r="64" fill="#abc174" />
+    <circle cx="1155" cy="422" r="84" />
+    <circle cx="1055" cy="445" r="62" fill="#abc174" />
+  </g>
+  <g fill="#bdd187" opacity="0.7">
+    <circle cx="32" cy="410" r="36" />
+    <circle cx="1148" cy="396" r="42" />
+  </g>
+</svg>

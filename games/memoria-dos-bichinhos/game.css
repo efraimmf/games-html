@@ -5,7 +5,8 @@
   justify-content: center;
   gap: .65rem;
   background: radial-gradient(circle at 15% 12%, #e0f7ff80, transparent 35%),
-    radial-gradient(circle at 85% 85%, #f8bbd059, transparent 32%), var(--zen-cream);
+    radial-gradient(circle at 85% 85%, #f8bbd059, transparent 32%),
+    linear-gradient(#faf5e8, #f5edd9 55%, #eee2c6);
 }
 
 .cards {
@@ -16,7 +17,7 @@
   --card-size: min(
     var(--max-card),
     calc((100cqw - 1.5rem - (var(--cols) - 1) * var(--gap)) / var(--cols)),
-    calc((100cqh - 5.25rem - (var(--rows) - 1) * var(--gap)) / var(--rows))
+    calc((100cqh - 5.65rem - (var(--rows) - 1) * var(--gap)) / var(--rows))
   );
   display: grid;
   grid-template-columns: repeat(var(--cols), var(--card-size));
@@ -69,7 +70,16 @@
   content: "";
 }
 
+.card-back::after {
+  position: absolute;
+  inset: 50% 15% auto;
+  height: 1px;
+  background: #b99b6d66;
+  box-shadow: 0 -11px #b99b6d33, 0 11px #b99b6d33;
+  content: "";
+}
 .card-back span {
+  z-index: 1;
   position: relative;
   display: grid;
   place-items: center;
@@ -108,3 +118,20 @@
 @container (max-width: 520px) and (min-height: 350px) {
   .cards[data-count="12"] { --cols: 3; --rows: 4; }
 }
+
+.card[data-matched] .card-front { border-color: var(--zen-green); }
+
+.memory-progress { display: flex; gap: .35rem; }
+.memory-progress span { width: .5rem; height: .5rem; border-radius: 1rem; background: #607d8b33; }
+.memory-progress [data-complete] { background: #d4e6a5; }
+.memory-progress [data-current] { width: 1.25rem; background: var(--zen-green); }
+.memory[data-finished] .memory-footer {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  align-content: center;
+  gap: .4rem;
+  background: #faf5e8e6;
+  backdrop-filter: blur(4px);
+}
+.memory[data-finished] .memory-status { font-size: clamp(1rem, 5cqw, 1.75rem); }

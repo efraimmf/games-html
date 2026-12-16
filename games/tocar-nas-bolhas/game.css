@@ -1,33 +1,27 @@
-.bubbles { background: var(--zen-bg); }
+.bubbles { background: linear-gradient(#c6e6fa, #dff5ff 50%, #dff7ee); }
+.bubbles .scene-cloud:nth-of-type(1) { top: 12%; left: 4%; opacity: .8; }
+.bubbles .scene-cloud:nth-of-type(2) { top: 18%; right: 6%; opacity: .75; --drift: -1.25rem; --drift-duration: 28s; }
+.bubbles .scene-cloud:nth-of-type(3) { bottom: 8%; left: 20%; opacity: .55; --drift-duration: 30s; }
 
-.bubble, .particle { position: absolute; border-radius: 50%; }
-
+.bubble, .particle, .pop-ring { position: absolute; border-radius: 50%; }
 .bubble {
   left: clamp(0px, var(--x), 100cqw - var(--size));
   top: clamp(0px, var(--y), 100cqh - var(--size));
   width: var(--size);
   height: var(--size);
-  border: 2px solid #ffffff66;
-  background: radial-gradient(circle at 30% 30%, white, transparent 17%), var(--color);
-  box-shadow: inset -10px -10px 20px #0000000d, inset 10px 10px 20px #ffffff66;
-  animation: appear .6s ease-out, float 4s ease-in-out infinite;
+  border: 2px solid var(--rim);
+  background: radial-gradient(ellipse at 28% 24%, #fff 0%, transparent 23%),
+    radial-gradient(circle at 74% 78%, #ffffffa0, transparent 25%), var(--tint);
+  box-shadow: inset 0 0 12px #ffffffcc, inset -6px -8px 12px var(--rim), 0 5px 14px #729ab329;
+  animation: bubble-appear .65s ease-out, bubble-float 5s ease-in-out infinite;
 }
+.bubble[data-leaving] { pointer-events: none; animation: bubble-dissolve .55s ease-out forwards; }
+.particle, .pop-ring { pointer-events: none; translate: -50% -50%; }
+.particle { width: .65rem; aspect-ratio: 1; background: var(--color); animation: scatter .85s ease-out forwards; }
+.pop-ring { width: var(--size); aspect-ratio: 1; border: 2px solid var(--color); animation: pop-ring .65s ease-out forwards; }
 
-.bubble[data-leaving] {
-  pointer-events: none;
-  animation: dissolve .6s ease-out forwards, float 4s ease-in-out infinite;
-}
-
-.particle {
-  width: .75rem;
-  height: .75rem;
-  background: var(--color);
-  margin: -.375rem 0 0 -.375rem;
-  pointer-events: none;
-  animation: scatter .6s ease-out forwards;
-}
-
-@keyframes appear { from { opacity: 0; scale: .8; } }
-@keyframes float { 50% { translate: 5px -15px; } }
-@keyframes dissolve { to { opacity: 0; scale: 1.02; filter: blur(8px); } }
-@keyframes scatter { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(0); } }
+@keyframes bubble-appear { from { opacity: 0; scale: .8; } }
+@keyframes bubble-float { 50% { translate: 3px -8px; } }
+@keyframes bubble-dissolve { to { opacity: 0; scale: 1.12; } }
+@keyframes scatter { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.2); } }
+@keyframes pop-ring { from { opacity: .75; scale: .85; } to { opacity: 0; scale: 1.55; } }

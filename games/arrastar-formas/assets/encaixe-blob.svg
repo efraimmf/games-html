@@ -1,0 +1,21 @@
+<svg viewBox="0 0 100 100" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <clipPath id="socket-clip-blob-18">
+      <path d="M32 76 H70 C81 76 89 68 89 58 C89 49 82 42 73 41 C71 27 59 18 46 21 C36 23 29 31 28 41 C18 42 11 50 11 59 C11 69 20 76 32 76 Z" />
+    </clipPath>
+  </defs>
+  <g transform="translate(0, 2)" fill="none" stroke="#f7ebd8" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8">
+    <path d="M32 76 H70 C81 76 89 68 89 58 C89 49 82 42 73 41 C71 27 59 18 46 21 C36 23 29 31 28 41 C18 42 11 50 11 59 C11 69 20 76 32 76 Z" />
+  </g>
+  <g fill="#cdb086" stroke="#b5956a" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M32 76 H70 C81 76 89 68 89 58 C89 49 82 42 73 41 C71 27 59 18 46 21 C36 23 29 31 28 41 C18 42 11 50 11 59 C11 69 20 76 32 76 Z" />
+  </g>
+  <g clip-path="url(#socket-clip-blob-18)">
+    <g transform="translate(0, 5)" fill="none" stroke="#9e7f55" stroke-width="7" stroke-linejoin="round" opacity="0.24">
+      <path d="M32 76 H70 C81 76 89 68 89 58 C89 49 82 42 73 41 C71 27 59 18 46 21 C36 23 29 31 28 41 C18 42 11 50 11 59 C11 69 20 76 32 76 Z" />
+    </g>
+  </g>
+  <g fill="none" stroke="#9c7e58" stroke-width="2.4" stroke-dasharray="6 6" stroke-linejoin="round" stroke-linecap="round" opacity="0.42">
+    <path d="M32 76 H70 C81 76 89 68 89 58 C89 49 82 42 73 41 C71 27 59 18 46 21 C36 23 29 31 28 41 C18 42 11 50 11 59 C11 69 20 76 32 76 Z" />
+  </g>
+</svg>
